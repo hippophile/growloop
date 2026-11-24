@@ -1,0 +1,52 @@
+{
+  "marketplaces": [
+    {
+      "name": "claude-plugins-official",
+      "repo": "anthropics/claude-plugins-official"
+    },
+    {
+      "name": "techwolf-ai-first",
+      "repo": "techwolf-ai/ai-first-toolkit"
+    },
+    {
+      "name": "dotnet-agent-skills",
+      "repo": "dotnet/skills"
+    },
+    {
+      "name": "ponytail",
+      "repo": "DietrichGebert/ponytail"
+    },
+    {
+      "name": "i-have-adhd",
+      "repo": "ayghri/i-have-adhd"
+    },
+    {
+      "name": "ui-ux-pro-max-skill",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "name": "taste-skill",
+      "repo": "Leonxlnx/taste-skill"
+    },
+    {
+      "name": "impeccable",
+      "repo": "pbakaus/impeccable"
+    }
+  ],
+  "plugins": [
+    "serena@claude-plugins-official",
+    "code-review@claude-plugins-official",
+    "frontend-design@claude-plugins-official",
+    "csharp-lsp@claude-plugins-official",
+    "feature-dev@claude-plugins-official",
+    "github@claude-plugins-official",
+    "dotnet-blazor@dotnet-agent-skills",
+    "dotnet-data@dotnet-agent-skills",
+    "dotnet-ai@dotnet-agent-skills",
+    "ponytail@ponytail",
+    "i-have-adhd@i-have-adhd",
+    "superpowers@claude-plugins-official",
+    "taste-skill@taste-skill",
+    "impeccable@impeccable"
+  ]
+}

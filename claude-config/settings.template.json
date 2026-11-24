@@ -1,0 +1,122 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 __HOME__/.growloop/scripts/*)",
+      "Bash(bash __HOME__/.growloop/scripts/*)",
+      "Edit(/__HOME__/.claude/projects/**)",
+      "Edit(/__HOME__/.claude/skills/**)",
+      "Edit(/__HOME__/.claude/self-improve-state.jsonl)",
+      "Read(/__HOME__/.claude/projects/**)",
+      "Read(/__HOME__/.growloop/**)",
+      "Bash(osascript *)",
+      "Bash(zenity *)"
+    ],
+    "deny": [
+      "Read(//__HOME__/Desktop/CODING/**/Migrations/*.Designer.cs)",
+      "Read(//__HOME__/Desktop/CODING/**/Migrations/*ModelSnapshot.cs)"
+    ]
+  },
+  "model": "fable",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "__HOME__/.growloop/scripts/session-context.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "__HOME__/.claude/hooks/dotnet-build-gate.sh",
+            "timeout": 300,
+            "statusMessage": "Build gate: dotnet build"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash __HOME__/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "serena@claude-plugins-official": false,
+    "code-review@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": false,
+    "csharp-lsp@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
+    "github@claude-plugins-official": true,
+    "dotnet-blazor@dotnet-agent-skills": true,
+    "dotnet-data@dotnet-agent-skills": true,
+    "dotnet-ai@dotnet-agent-skills": true,
+    "ponytail@ponytail": true,
+    "i-have-adhd@i-have-adhd": true,
+    "superpowers@claude-plugins-official": false,
+    "taste-skill@taste-skill": true,
+    "impeccable@impeccable": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "dotnet-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "dotnet/skills"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    }
+  },
+  "effortLevel": "medium",
+  "skipWorkflowUsageWarning": true,
+  "autoCompactEnabled": true,
+  "fileCheckpointingEnabled": false,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "tui": "fullscreen",
+  "syncClaudeAiPlugins": false
+}

@@ -1,0 +1,26 @@
+#!/bin/bash
+# growloop Tier 1 — captures every commit to archive
+
+ARCHIVE_DIR="$HOME/.growloop/archive"
+DATE=$(date +%Y-%m-%d)
+PROJECT=$(basename "$(git rev-parse --show-toplevel 2>/dev/null)" 2>/dev/null || echo "unknown")
+HASH=$(git rev-parse HEAD 2>/dev/null)
+MSG=$(git log -1 --pretty=%B 2>/dev/null | head -5)
+FILES=$(git diff-tree --no-commit-id -r --name-only HEAD 2>/dev/null | head -20 | tr '\n' ',')
+TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+mkdir -p "$ARCHIVE_DIR"
+
+python3 - << PYEOF
+import json
+entry = {
+    "timestamp": "$TIMESTAMP",
+    "project": "$PROJECT",
+    "hash": "$HASH",
+    "message": """$MSG""".strip(),
+    "files_changed": "$FILES".rstrip(',').split(','),
+    "type": "commit"
+}
+with open("$ARCHIVE_DIR/$DATE.jsonl", "a") as f:
+    f.write(json.dumps(entry) + "\n")
+PYEOF
